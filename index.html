@@ -1,0 +1,649 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad Didáctica: El Reino Animal (Corregido)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600&display=swap');
+
+
+        :root {
+            --primary: #4ECDC4;
+            --secondary: #FF6B6B;
+            --accent: #FFE66D;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+        }
+
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: var(--light);
+            background-image: radial-gradient(#d1d8e0 1px, transparent 1px);
+            background-size: 20px 20px;
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .app-container {
+            background: white;
+            width: 100%;
+            max-width: 950px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            border: 5px solid var(--primary);
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* HEADER & PROGRESS */
+        header {
+            background-color: var(--primary);
+            padding: 15px 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+
+        h1 { margin: 0; font-family: 'Fredoka', sans-serif; font-size: 1.8rem; text-shadow: 2px 2px 0 rgba(0,0,0,0.1); }
+
+
+        .score-box {
+            background: rgba(255,255,255,0.25);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+        }
+
+
+        .section-title {
+            color: var(--secondary);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            border-bottom: 4px dashed var(--accent);
+            padding-bottom: 10px;
+            width: 90%;
+        }
+
+
+        .instruction {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #444;
+            background-color: #fff9c4;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 3px 0 #fbc02d;
+            border: 2px solid #fbc02d;
+        }
+
+
+        /* CARD IMAGES */
+        .animal-card {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            transform: rotate(-1deg);
+            transition: transform 0.3s;
+            position: relative;
+            min-width: 320px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+        }
+        .animal-card:hover { transform: rotate(0deg) scale(1.02); }
+        
+        .animal-img {
+            width: 320px;
+            height: 240px;
+            object-fit: contain;
+            border-radius: 10px;
+            background-color: #fff;
+            display: block; /* Aseguramos que se comporte como bloque */
+        }
+
+
+        .emoji-fallback {
+            font-size: 100px;
+            display: none;
+            line-height: 200px;
+        }
+
+
+        .animal-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 15px;
+            color: var(--dark);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+
+        /* BUTTONS GRID */
+        .options-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+
+        .btn-option {
+            background: white;
+            border: 3px solid var(--primary);
+            color: var(--dark);
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 140px;
+            box-shadow: 0 5px 0 #b2ebf2;
+            font-family: 'Comic Neue', cursive;
+        }
+
+
+        .btn-option:hover {
+            transform: translateY(-3px);
+            background-color: #e0f7fa;
+            border-color: #00bcd4;
+        }
+
+
+        .btn-option:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+
+        /* LARGE TEXT MODE */
+        .big-text-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark);
+            background: #fff3e0;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid #ffcc80;
+            width: 80%;
+        }
+
+
+        /* FEEDBACK OVERLAY */
+        #feedback-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 10;
+        }
+        
+        #feedback-icon { font-size: 6rem; margin-bottom: 20px; }
+        #feedback-text { font-size: 2.5rem; font-weight: bold; color: var(--dark); font-family: 'Fredoka', sans-serif; text-align: center;}
+
+
+        /* SCREENS */
+        .screen { display: none; width: 100%; }
+        .active { display: flex; flex-direction: column; align-items: center; }
+
+
+        .btn-start {
+            background: var(--secondary);
+            color: white;
+            font-size: 1.5rem;
+            padding: 20px 60px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 6px 0 #c0392b;
+            font-family: 'Fredoka', sans-serif;
+            transition: transform 0.1s;
+        }
+
+
+        .btn-start:hover { background: #ff5252; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+
+<div class="app-container">
+    <header>
+        <h1>🐾 Cuaderno de Campo</h1>
+        <div class="score-box">
+            ✅ Aciertos: <span id="score-c">0</span> | ❌ Errores: <span id="score-w">0</span>
+        </div>
+    </header>
+
+
+    <main>
+        <!-- PANTALLA DE INICIO -->
+        <div id="screen-intro" class="screen active">
+            <h2 class="section-title" style="border:none;">¡Unidad Didáctica Interactiva!</h2>
+            <!-- Hemos quitado el onerror de aquí para mayor seguridad -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Haeckel_Trochilidae.jpg/450px-Haeckel_Trochilidae.jpg" style="border-radius: 20px; margin: 20px; max-width: 60%; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" alt="Intro">
+            <p style="font-size: 1.3rem; max-width: 700px; line-height: 1.6;">
+                Bienvenidas, científicas. Hoy usaremos este cuaderno digital para clasificar animales usando <strong>ilustraciones realistas</strong>.
+                <br><br>
+                Recorreremos 5 secciones para demostrar todo lo que sabéis.
+            </p>
+            <button class="btn-start" onclick="startGame()">Abrir Cuaderno</button>
+        </div>
+
+
+        <!-- PANTALLA DE JUEGO GENÉRICA -->
+        <div id="screen-game" class="screen">
+            <h2 id="section-header" class="section-title">Título Sección</h2>
+            <div id="instruction-text" class="instruction">Instrucción</div>
+            
+            <!-- Contenedor para imágenes -->
+            <div id="img-container" class="animal-card">
+                <!-- Eliminamos onerror en línea para gestionarlo en JS -->
+                <img id="game-img" class="animal-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Animal">
+                <div id="emoji-fallback" class="emoji-fallback">🐾</div>
+                <div id="game-label" class="animal-name">Nombre</div>
+            </div>
+
+
+            <!-- Contenedor para preguntas de solo texto -->
+            <div id="text-container" class="big-text-display" style="display:none;">
+                Texto Pregunta
+            </div>
+
+
+            <!-- Botones de respuesta -->
+            <div id="options-container" class="options-grid">
+                <!-- Se llenan con JS -->
+            </div>
+        </div>
+
+
+        <!-- PANTALLA FINAL -->
+        <div id="screen-end" class="screen">
+            <h2 class="section-title">¡Investigación Completada! 🎓</h2>
+            <div style="font-size: 6rem; margin: 20px;">🌟🦁🌟</div>
+            <p style="font-size: 1.5rem;">Habéis clasificado correctamente a los animales.</p>
+            
+            <div style="background: #e0f2f1; padding: 30px; border-radius: 20px; margin: 20px; text-align: left; border: 4px solid #b2dfdb;">
+                <p style="font-size: 1.3rem; margin: 10px 0;">✅ Aciertos totales: <strong id="final-c" style="color:#00897b; font-size: 1.5rem;"></strong></p>
+                <p style="font-size: 1.3rem; margin: 10px 0;">❌ Pequeños errores: <strong id="final-w" style="color:#ef5350; font-size: 1.5rem;"></strong></p>
+            </div>
+
+
+            <button class="btn-start" onclick="startGame()">Nuevo Intento</button>
+        </div>
+    </main>
+
+
+    <!-- FEEDBACK OVERLAY -->
+    <div id="feedback-overlay">
+        <div id="feedback-icon"></div>
+        <div id="feedback-text"></div>
+    </div>
+</div>
+
+
+<script>
+    // --- BANCO DE DATOS (ILUSTRACIONES CIENTÍFICAS) ---
+    const db = {
+        vertebrates: [
+            { name: "León", group: "Mamífero", type: "Vertebrado", emoji: "🦁", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lion_%28PSF%29.png/400px-Lion_%28PSF%29.png" },
+            { name: "Águila", group: "Ave", type: "Vertebrado", emoji: "🦅", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Aquila_chrysaetos_FNA.jpg/400px-Aquila_chrysaetos_FNA.jpg" },
+            { name: "Serpiente", group: "Reptil", type: "Vertebrado", emoji: "🐍", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Crotalus_horridus_%28Holbrook%29.jpg/400px-Crotalus_horridus_%28Holbrook%29.jpg" },
+            { name: "Rana", group: "Anfibio", type: "Vertebrado", emoji: "🐸", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Rana_arvalis_cleaned.jpg/400px-Rana_arvalis_cleaned.jpg" },
+            { name: "Tiburón", group: "Pez", type: "Vertebrado", emoji: "🦈", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Carcharodon_carcharias_drawing.jpg/400px-Carcharodon_carcharias_drawing.jpg" },
+            { name: "Cebra", group: "Mamífero", type: "Vertebrado", emoji: "🦓", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Equus_quagga_burchellii_drawing.jpg/400px-Equus_quagga_burchellii_drawing.jpg" },
+            { name: "Pingüino", group: "Ave", type: "Vertebrado", emoji: "🐧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Aptenodytes_forsteri_-Good_Physical_Geography_-1896.jpg/270px-Aptenodytes_forsteri_-Good_Physical_Geography_-1896.jpg" },
+            { name: "Cocodrilo", group: "Reptil", type: "Vertebrado", emoji: "🐊", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Crocodylus_niloticus_%28PSF%29.png/400px-Crocodylus_niloticus_%28PSF%29.png" },
+            { name: "Salamandra", group: "Anfibio", type: "Vertebrado", emoji: "🦎", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Salamandra_maculosa_%28PSF%29.png/400px-Salamandra_maculosa_%28PSF%29.png" },
+            { name: "Pez Payaso", group: "Pez", type: "Vertebrado", emoji: "🐠", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Amphiprion_percula.jpg/400px-Amphiprion_percula.jpg" },
+            { name: "Elefante", group: "Mamífero", type: "Vertebrado", emoji: "🐘", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Elephas_maximus_%28PSF%29.png/400px-Elephas_maximus_%28PSF%29.png" },
+            { name: "Loro", group: "Ave", type: "Vertebrado", emoji: "🦜", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Psittacus_erithacus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x891%29.jpg/400px-Psittacus_erithacus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x891%29.jpg" }
+        ],
+        invertebrates: [
+            { name: "Mariposa", group: "Artrópodo", type: "Invertebrado", feature: "Tiene alas y antenas", emoji: "🦋", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Papilio_machaon_colour_drawing.jpg/400px-Papilio_machaon_colour_drawing.jpg" },
+            { name: "Araña", group: "Artrópodo", type: "Invertebrado", feature: "Tiene 8 patas", emoji: "🕷️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Aranea_diademata_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Aranea_diademata_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Caracol", group: "Molusco", type: "Invertebrado", feature: "Tiene concha", emoji: "🐌", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Helix_pomatia_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Helix_pomatia_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Medusa", group: "Cnidario", type: "Invertebrado", feature: "Tiene tentáculos", emoji: "🪼", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Haeckel_Discomedusae_8.jpg/400px-Haeckel_Discomedusae_8.jpg" },
+            { name: "Cangrejo", group: "Artrópodo", type: "Invertebrado", feature: "Tiene caparazón", emoji: "🦀", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Carcinus_maenas_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Carcinus_maenas_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Lombriz", group: "Anélido", type: "Invertebrado", feature: "Tiene el cuerpo desnudo", emoji: "🪱", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Regenwurm1.jpg/640px-Regenwurm1.jpg" },
+            { name: "Pulpo", group: "Molusco", type: "Invertebrado", feature: "Tiene tentáculos", emoji: "🐙", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Octopus_vulgaris_Merculiano.jpg/400px-Octopus_vulgaris_Merculiano.jpg" },
+            { name: "Estrella", group: "Equinodermo", type: "Invertebrado", feature: "Tiene cuerpo áspero", emoji: "⭐", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Haeckel_Asteridea_10.jpg/400px-Haeckel_Asteridea_10.jpg" }
+        ],
+        charMammalBird: [
+            { text: "Tienen plumas", group: "Aves" },
+            { text: "Tienen pico", group: "Aves" },
+            { text: "Tienen pelo", group: "Mamíferos" },
+            { text: "Las crías toman leche", group: "Mamíferos" },
+            { text: "Tienen 2 patas y 2 alas", group: "Aves" },
+            { text: "La mayoría nace de huevos", group: "Aves" },
+            { text: "Nacen del vientre de la madre", group: "Mamíferos" }
+        ],
+        charFishRepAmph: [
+            { text: "Tienen el cuerpo húmedo y desnudo", group: "Anfibios" },
+            { text: "Respiran por branquias bajo el agua", group: "Peces" },
+            { text: "Se arrastran (reptan)", group: "Reptiles" },
+            { text: "Sufren metamorfosis (cambian al crecer)", group: "Anfibios" },
+            { text: "Tienen aletas y escamas", group: "Peces" },
+            { text: "Tienen escamas duras o caparazón", group: "Reptiles" }
+        ],
+        habitats: [
+            { name: "Ballena", habitat: "Mares y Océanos", emoji: "🐋", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Balaena_mysticetus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Balaena_mysticetus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Tiburón", habitat: "Mares y Océanos", emoji: "🦈", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Carcharodon_carcharias_drawing.jpg/400px-Carcharodon_carcharias_drawing.jpg" },
+            { name: "Rana", habitat: "Ríos, lagos y charcas", emoji: "🐸", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Rana_arvalis_cleaned.jpg/400px-Rana_arvalis_cleaned.jpg" },
+            { name: "Trucha", habitat: "Ríos, lagos y charcas", emoji: "🐟", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Bachforelle_Zeichnung.jpg/400px-Bachforelle_Zeichnung.jpg" },
+            { name: "León", habitat: "Praderas", emoji: "🦁", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lion_%28PSF%29.png/400px-Lion_%28PSF%29.png" },
+            { name: "Cebra", habitat: "Praderas", emoji: "🦓", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Equus_quagga_burchellii_drawing.jpg/400px-Equus_quagga_burchellii_drawing.jpg" },
+            { name: "Camello", habitat: "Desiertos", emoji: "🐪", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Camelus_dromedarius_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Camelus_dromedarius_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Escorpión", habitat: "Desiertos", emoji: "🦂", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Scorpio_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Scorpio_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Oso Polar", habitat: "Polos", emoji: "🐻‍❄️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Ursus_maritimus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Ursus_maritimus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Pingüino", habitat: "Polos", emoji: "🐧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Aptenodytes_forsteri_-Good_Physical_Geography_-1896.jpg/270px-Aptenodytes_forsteri_-Good_Physical_Geography_-1896.jpg" },
+            { name: "Ardilla", habitat: "Bosques", emoji: "🐿️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Sciurus_vulgaris_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Sciurus_vulgaris_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Ciervo", habitat: "Bosques", emoji: "🦌", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Cervus_elaphus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Cervus_elaphus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Cabra Montés", habitat: "Montañas", emoji: "🐐", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Capra_ibex_%28PSF%29.png/400px-Capra_ibex_%28PSF%29.png" },
+            { name: "Águila", habitat: "Montañas", emoji: "🦅", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Aquila_chrysaetos_FNA.jpg/400px-Aquila_chrysaetos_FNA.jpg" },
+            { name: "Mono", habitat: "Selvas", emoji: "🐒", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Cebus_capucinus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Cebus_capucinus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" },
+            { name: "Tucán", habitat: "Selvas", emoji: "🦜", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Ramphastos_toco_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg/400px-Ramphastos_toco_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_%281280x889%29.jpg" }
+        ]
+    };
+
+
+    // --- LÓGICA DEL JUEGO ---
+
+
+    let score = { correct: 0, wrong: 0 };
+    let gameSequence = []; 
+    let currentIndex = 0;
+
+
+    // Utilidad para barajar
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+
+    // Utilidad para coger N elementos aleatorios
+    function getRandom(array, n) {
+        return shuffle([...array]).slice(0, n);
+    }
+
+
+    // MANEJO DE ERROR DE IMAGEN (Protegido)
+    function imageError() {
+        // Solo ejecutar si el juego está en marcha y tenemos datos
+        if(!gameSequence || gameSequence.length === 0 || currentIndex >= gameSequence.length) return;
+
+
+        const img = document.getElementById('game-img');
+        const fallback = document.getElementById('emoji-fallback');
+        const currentData = gameSequence[currentIndex].data;
+
+
+        img.style.display = 'none';
+        fallback.style.display = 'block';
+        
+        if (currentData && currentData.emoji) {
+            fallback.innerText = currentData.emoji;
+        } else {
+            fallback.innerText = '🐾'; 
+        }
+    }
+
+
+    function startGame() {
+        score = { correct: 0, wrong: 0 };
+        updateScore();
+        currentIndex = 0;
+        gameSequence = generateGameContent();
+        
+        document.getElementById('screen-intro').classList.remove('active');
+        document.getElementById('screen-end').classList.remove('active');
+        document.getElementById('screen-game').classList.add('active');
+        loadQuestion();
+    }
+
+
+    function generateGameContent() {
+        let sequence = [];
+
+
+        // SECCIÓN 1
+        let s1a1 = getRandom(db.vertebrates, 5).map(item => ({
+            section: "¿Por qué clasificamos animales?",
+            instruction: "Clasifica este animal en su grupo correcto.",
+            type: "image",
+            data: item,
+            options: ["Mamífero", "Ave", "Reptil", "Anfibio", "Pez"],
+            answer: item.group
+        }));
+        
+        let mix = getRandom([...db.vertebrates, ...db.invertebrates], 6).map(item => ({
+            section: "¿Por qué clasificamos animales?",
+            instruction: "¿Tiene huesos (vertebrado) o no (invertebrado)?",
+            type: "image",
+            data: item,
+            options: ["Vertebrado", "Invertebrado"],
+            answer: item.type
+        }));
+
+
+        // SECCIÓN 2
+        let s2a1 = getRandom(db.charMammalBird, 3).map(item => ({
+            section: "Los mamíferos y las aves",
+            instruction: "¿A qué grupo pertenece esta característica?",
+            type: "text",
+            data: { name: item.text }, 
+            options: ["Mamíferos", "Aves"],
+            answer: item.group
+        }));
+
+
+        // SECCIÓN 3
+        let s3a1 = getRandom(db.charFishRepAmph, 3).map(item => ({
+            section: "Los peces, los reptiles y los anfibios",
+            instruction: "Lee atentamente y clasifica.",
+            type: "text",
+            data: { name: item.text },
+            options: ["Peces", "Reptiles", "Anfibios"],
+            answer: item.group
+        }));
+
+
+        let poolFRA = db.vertebrates.filter(a => ["Pez", "Reptil", "Anfibio"].includes(a.group));
+        let s3a2 = getRandom(poolFRA, 3).map(item => ({
+            section: "Los peces, los reptiles y los anfibios",
+            instruction: "¿Qué tipo de animal es este?",
+            type: "image",
+            data: item,
+            options: ["Pez", "Reptil", "Anfibio"],
+            answer: item.group
+        }));
+
+
+        // SECCIÓN 4
+        let s4a1 = getRandom(db.invertebrates, 4).map(item => ({
+            section: "¿Cómo son los animales invertebrados?",
+            instruction: "Observa el dibujo. ¿Qué característica tiene este invertebrado?",
+            type: "image",
+            data: item,
+            options: shuffle(["Tiene concha", "Tiene caparazón", "Tiene el cuerpo desnudo", "Tiene tentáculos", "Tiene alas y antenas", "Tiene cuerpo áspero"]).slice(0, 4), 
+            answer: item.feature
+        }));
+        
+        s4a1.forEach(q => {
+            if(!q.options.includes(q.answer)) {
+                q.options[0] = q.answer; 
+                q.options = shuffle(q.options); 
+            }
+        });
+
+
+        // SECCIÓN 5
+        let s5a1 = getRandom(db.habitats, 5).map(item => ({
+            section: "¿Dónde viven los animales?",
+            instruction: "¿Cuál es el hábitat de este animal?",
+            type: "image",
+            data: item,
+            options: ["Mares y Océanos", "Ríos, lagos y charcas", "Praderas", "Desiertos", "Polos", "Bosques", "Montañas", "Selvas"],
+            answer: item.habitat
+        }));
+
+
+        sequence = [...s1a1, ...mix, ...s2a1, ...s3a1, ...s3a2, ...s4a1, ...s5a1];
+        return sequence;
+    }
+
+
+    function loadQuestion() {
+        if(currentIndex >= gameSequence.length) {
+            endGame();
+            return;
+        }
+
+
+        const q = gameSequence[currentIndex];
+        
+        document.getElementById('section-header').innerText = q.section;
+        document.getElementById('instruction-text').innerText = q.instruction;
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = '';
+
+
+        const imgEl = document.getElementById('game-img');
+        const fallbackEl = document.getElementById('emoji-fallback');
+        
+        // Asignar el manejador de error antes de poner el src
+        imgEl.onerror = imageError;
+
+
+        if (q.type === 'image') {
+            document.getElementById('img-container').style.display = 'flex';
+            document.getElementById('text-container').style.display = 'none';
+            
+            imgEl.style.display = 'block';
+            fallbackEl.style.display = 'none';
+            imgEl.src = q.data.img;
+            document.getElementById('game-label').innerText = q.data.name;
+        } else {
+            document.getElementById('img-container').style.display = 'none';
+            document.getElementById('text-container').style.display = 'block';
+            document.getElementById('text-container').innerText = q.data.name;
+        }
+
+
+        q.options.forEach(opt => {
+            let btn = document.createElement('button');
+            btn.className = 'btn-option';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(opt, q.answer);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+
+    function checkAnswer(selected, correct) {
+        const isCorrect = selected === correct;
+        
+        if(isCorrect) {
+            score.correct++;
+            showFeedback(true);
+        } else {
+            score.wrong++;
+            showFeedback(false, correct);
+        }
+        updateScore();
+        
+        setTimeout(() => {
+            currentIndex++;
+            loadQuestion();
+        }, 1800);
+    }
+
+
+    function showFeedback(isCorrect, correctAnswer) {
+        const overlay = document.getElementById('feedback-overlay');
+        const icon = document.getElementById('feedback-icon');
+        const text = document.getElementById('feedback-text');
+
+
+        overlay.style.display = 'flex';
+        
+        if(isCorrect) {
+            icon.innerText = '✅';
+            text.innerText = '¡Correcto!';
+            text.style.color = '#27ae60';
+        } else {
+            icon.innerText = '💡';
+            text.innerHTML = `La respuesta correcta era:<br><br>"${correctAnswer}"`;
+            text.style.color = '#e67e22';
+        }
+
+
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 1800);
+    }
+
+
+    function updateScore() {
+        document.getElementById('score-c').innerText = score.correct;
+        document.getElementById('score-w').innerText = score.wrong;
+    }
+
+
+    function endGame() {
+        document.getElementById('screen-game').classList.remove('active');
+        document.getElementById('screen-end').classList.add('active');
+        document.getElementById('final-c').innerText = score.correct;
+        document.getElementById('final-w').innerText = score.wrong;
+    }
+
+
+</script>
+
+
+</body>
+</html>
